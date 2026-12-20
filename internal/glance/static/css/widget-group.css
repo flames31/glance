@@ -17,12 +17,12 @@
 }
 
 .widget-group-title:hover:not(.widget-group-title-current) {
-    color: var(--color-text-base);
+    color: var(--color-heading-text, var(--color-text-base));
 }
 
 .widget-group-title-current {
     border-bottom-color: var(--color-text-base-muted);
-    color: var(--color-text-base);
+    color: var(--color-heading-text, var(--color-text-base));
 }
 
 .widget-group-content {

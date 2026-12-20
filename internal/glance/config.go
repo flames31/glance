@@ -20,6 +20,7 @@ import (
 )
 
 const CONFIG_INCLUDE_RECURSION_DEPTH_LIMIT = 20
+const defaultServerPort = 18780
 
 const (
 	configVarTypeEnv         = "env"
@@ -98,7 +99,7 @@ func newConfigFromYAML(contents []byte) (*config, error) {
 	}
 
 	config := &config{}
-	config.Server.Port = 8080
+	config.Server.Port = defaultServerPort
 
 	err = yaml.Unmarshal(contents, config)
 	if err != nil {

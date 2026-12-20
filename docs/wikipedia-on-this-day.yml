@@ -1,0 +1,32 @@
+- type: custom-api
+  title: Wikipedia On This Day
+  title-url: https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries
+  cache: 6h
+  # Adapted from glanceapp/community-widgets (CC0-1.0).
+  template: |
+    {{ $date := now | formatTime "01/02" }}
+    {{ $url := concat "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/" $date }}
+    {{ $response := newRequest $url
+      | withHeader "Accept" "application/json"
+      | withHeader "User-Agent" "Glance-OnThisDay/1.0 (+https://github.com/glanceapp/community-widgets)"
+      | getResponse }}
+    {{ if ne $response.Response.StatusCode 200 }}
+      <p class="color-negative">Wikipedia events are temporarily unavailable.</p>
+    {{ else if not ($response.JSON.Array "events") }}
+      <p class="color-subdue">No events found for today.</p>
+    {{ else }}
+      <ul class="list list-gap-14 collapsible-container" data-collapse-after="4">
+        {{ range $index, $event := $response.JSON.Array "events" }}
+          {{ if ge $index 12 }}{{ break }}{{ end }}
+          <li>
+            <div class="color-primary size-h5">{{ $event.Int "year" }}</div>
+            {{ $link := $event.String "pages.0.content_urls.desktop.page" }}
+            {{ if $link }}
+              <a class="color-highlight" href="{{ $link }}" target="_blank" rel="noreferrer">{{ $event.String "text" }}</a>
+            {{ else }}
+              <span class="color-paragraph">{{ $event.String "text" }}</span>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
