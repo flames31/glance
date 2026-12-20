@@ -102,7 +102,7 @@
         font-weight: 600;
       }
       .nba-game[data-phase="in"] .nba-status { --nba-status-color: var(--color-positive); }
-      .nba-status-scheduled { --nba-status-color: var(--color-primary); }
+      .nba-status-scheduled { --nba-status-color: var(--color-heading-text, var(--color-text-highlight)); }
       .nba-team {
         display: grid;
         grid-template-columns: 2.3rem minmax(3ch, auto) minmax(0, 1fr) auto;

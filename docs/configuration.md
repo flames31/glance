@@ -1173,6 +1173,8 @@ Can be used to specify the order in which the posts should get returned. Possibl
 ##### `top-period`
 Available only when `sort-by` is set to `top`. Possible values are `hour`, `day`, `week`, `month`, `year` and `all`.
 
+The [expanded daily Reddit feeds example](reddit-top-today.yml) shows the top five posts from each community without collapsing the list. Place it in the middle column after Market News in place of the Wall Street Journal feed and remove the Reddit bookmarks widget from the sidebar. The example uses the Reddit app credentials described under [`app-auth`](#app-auth).
+
 ##### `search`
 **Due to changes in Reddit's API, the search property works only when app-auth is configured.**
 
@@ -2442,6 +2444,7 @@ If not provided it will display the statistics of the server Glance is running o
 | type | string | yes |  |
 | name | string | no |  |
 | hide-swap | boolean | no | false |
+| hide-disk | boolean | no | false |
 
 ###### `type`
 Whether to display statistics for the local server or a remote server. Possible values are `local` and `remote`.
@@ -2451,6 +2454,9 @@ The name of the server which will be displayed on the widget. If not provided it
 
 ###### `hide-swap`
 Whether to hide the swap usage.
+
+###### `hide-disk`
+Whether to hide the disk usage section for this server.
 
 ##### Properties for the `local` server
 | Name | Type | Required | Default |

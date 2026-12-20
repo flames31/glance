@@ -103,6 +103,7 @@
                 </div>
             </div>
         </div>
+        {{- if not .HideDisk }}
         <div class="flex-1{{ if not .Info.Mountpoints }} server-stat-unavailable{{ end }}">
             <div class="flex justify-between items-end size-h5">
                 <div class="color-muted">DISK</div>
@@ -134,6 +135,7 @@
                 </div>
             </div>
         </div>
+        {{- end }}
     </div>
 </div>
 {{- end }}
