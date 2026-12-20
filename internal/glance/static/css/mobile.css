@@ -132,6 +132,7 @@
 
     .hamburger-icon {
         --spacing: 4px;
+        color: var(--color-text-base);
         width: 1em;
         height: 1px;
         background-color: currentColor;
@@ -207,6 +208,19 @@
 
     .dynamic-columns:has(> :nth-child(1)) { --columns-per-row: 1; }
 
+    .footer-bar {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .footer-brand {
+        flex-basis: 100%;
+    }
+
+    .footer-top {
+        margin-inline-start: auto;
+    }
+
     .row-reverse-on-mobile {
         flex-direction: row-reverse;
     }
@@ -220,7 +234,7 @@
         font-size: 3rem;
         padding: 10vh 1rem;
         text-align: center;
-        color: var(--color-text-highlight);
+        color: var(--color-heading-text, var(--color-text-highlight));
         animation: pageColumnsEntrance .3s cubic-bezier(0.25, 1, 0.5, 1) backwards;
     }
 

@@ -292,7 +292,7 @@ Server configuration is done through a top level `server` property. Example:
 
 ```yaml
 server:
-  port: 8080
+  port: 18780
   assets-path: /home/user/glance-assets
 ```
 
@@ -301,7 +301,7 @@ server:
 | Name | Type | Required | Default |
 | ---- | ---- | -------- | ------- |
 | host | string | no |  |
-| port | number | no | 8080 |
+| port | number | no | 18780 |
 | proxied | boolean | no | false |
 | base-url | string | no | |
 | assets-path | string | no |  |
@@ -571,7 +571,7 @@ pages:
 The name of the page which gets shown in the navigation bar.
 
 #### `slug`
-The URL friendly version of the title which is used to access the page. For example if the title of the page is "RSS Feeds" you can make the page accessible via `localhost:8080/feeds` by setting the slug to `feeds`. If not defined, it will automatically be generated from the title.
+The URL friendly version of the title which is used to access the page. For example if the title of the page is "RSS Feeds" you can make the page accessible via `localhost:18780/feeds` by setting the slug to `feeds`. If not defined, it will automatically be generated from the title.
 
 #### `width`
 The maximum width of the page on desktop. Possible values are `default`, `slim` and `wide`.

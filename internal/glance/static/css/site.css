@@ -126,14 +126,72 @@ ul {
     list-style: none;
 }
 
+:root[data-theme=default]:has(.body-content) {
+    --color-background: #202124;
+    --color-primary: #b3cde5;
+    --color-accent-text: hsl(24 97% 58%);
+    --color-heading-text: #d0d6de;
+    --color-positive: #9bd4b2;
+    --color-negative: #efa88f;
+    --color-text-base: #f8f7f3;
+    --color-text-highlight: var(--color-text-base);
+    --color-text-paragraph: var(--color-text-base);
+    --color-text-base-muted: #c0c6cf;
+    --color-text-subdue: #a9b1bd;
+}
+
+:root[data-theme=default][data-scheme=light]:has(.body-content) {
+    --color-background: #f2f3f5;
+    --color-primary: #31536f;
+    --color-accent-text: #a4440c;
+    --color-heading-text: #3b4653;
+    --color-positive: #1f6b49;
+    --color-negative: #8e392b;
+    --color-text-base: #202226;
+    --color-text-base-muted: #4b535e;
+    --color-text-subdue: #596371;
+}
+
 body {
     font-size: 1.3rem;
     font-family: 'JetBrains Mono', monospace;
     font-variant-ligatures: none;
     line-height: 1.6;
-    color: var(--color-text-base);
+    color: var(--color-accent-text, var(--color-text-base));
     background-color: var(--color-background);
     overflow-y: scroll;
+}
+
+.body-content {
+    --border-radius: 16px;
+    --glass-tint: color-mix(in srgb, var(--color-widget-background) 69%, transparent);
+    --glass-rim: hsl(0 0% 95% / 0.18);
+    --glass-sheen: hsl(0 0% 100% / 0.10);
+    --glass-blur: blur(16px);
+}
+
+:root[data-scheme=light] .body-content {
+    --glass-tint: color-mix(in srgb, var(--color-widget-background) 87%, transparent);
+    --glass-rim: hsl(0 0% 36% / 0.18);
+    --glass-sheen: hsl(0 0% 100% / 0.6);
+}
+
+.body-content :is(.widget-content:not(.widget-content-frameless), .widget-content-frame, .mobile-navigation) {
+    background: linear-gradient(150deg, var(--glass-sheen), transparent 48%), var(--glass-tint);
+    border-color: var(--glass-rim);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 8px 30px hsl(0 0% 3% / 0.22);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .body-content {
+        --glass-blur: none;
+    }
+
+    .body-content :is(.widget-content:not(.widget-content-frameless), .widget-content-frame, .mobile-navigation) {
+        background-color: var(--color-widget-background);
+    }
 }
 
 .page-column-small {
@@ -249,30 +307,39 @@ kbd:active {
 }
 
 .header-container {
-    margin-top: calc(var(--widget-gap) / 2);
-    --header-height: 45px;
-    --header-items-gap: 2.5rem;
+    margin-top: var(--widget-gap);
 }
 
 .header {
     display: flex;
-    height: var(--header-height);
-    gap: var(--header-items-gap);
+    align-items: center;
+    min-height: 5.6rem;
+    padding: 0.6rem var(--widget-content-horizontal-padding);
+    gap: 1.8rem;
 }
 
 .logo {
-    height: 100%;
-    flex-shrink: 0;
-    line-height: var(--header-height);
-    font-size: 2rem;
-    color: var(--color-text-highlight);
-    border-right: 1px solid var(--color-widget-content-border);
-    padding-right: var(--widget-content-horizontal-padding);
-}
-
-.logo:has(img, svg) {
     display: flex;
     align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+    max-width: 40%;
+    flex-shrink: 0;
+    font-size: 1.6rem;
+    font-weight: 650;
+    color: var(--color-heading-text, var(--color-text-highlight));
+}
+
+.logo svg {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+.logo span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .logo img {
@@ -282,24 +349,85 @@ kbd:active {
 .desktop-navigation {
     overflow-x: auto;
     min-width: 0;
-    height: 100%;
-    gap: var(--header-items-gap);
+    gap: 0.4rem;
+    padding: 0.3rem;
 }
 
-.desktop-navigation .nav-item {
-    display: flex;
-    align-items: center;
+.desktop-navigation .nav-item,
+.footer-navigation .nav-item {
+    border: 0;
+    border-radius: calc(var(--border-radius) - 3px);
+    padding: 0.65rem 1.2rem;
+    font-size: var(--font-size-base);
+    font-weight: 600;
 }
 
-.desktop-navigation .nav-item-text {
-    margin-top: 3px;
+.desktop-navigation .nav-item:hover,
+.footer-navigation .nav-item:hover {
+    background: var(--color-widget-background-highlight);
+}
+
+.desktop-navigation .nav-item.nav-item-current,
+.footer-navigation .nav-item.nav-item-current {
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-widget-background));
+    color: var(--color-accent-text, var(--color-primary));
 }
 
 .footer {
-    padding-bottom: calc(var(--widget-gap) * 1.5);
-    padding-top: calc(var(--widget-gap) / 2);
-    animation: loadingContainerEntrance 200ms backwards;
-    animation-delay: 150ms;
+    padding-block: 0 var(--widget-gap);
+}
+
+.footer-bar {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+    align-items: center;
+    gap: 0.8rem 1.6rem;
+    min-height: 5.6rem;
+    padding: 0.8rem var(--widget-content-horizontal-padding);
+}
+
+.footer-brand,
+.footer-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+}
+
+.footer-navigation {
+    justify-content: center;
+}
+
+.footer-custom {
+    text-align: center;
+}
+
+.footer-project {
+    color: var(--color-heading-text, var(--color-text-highlight));
+    font-weight: 650;
+}
+
+.footer-version {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--color-widget-content-border);
+    border-radius: 99px;
+    font-size: var(--font-size-h6);
+    color: var(--color-text-base-muted);
+}
+
+.footer-top {
+    grid-column: -2;
+    justify-self: end;
+    color: var(--color-accent-text, var(--color-text-paragraph));
+}
+
+.footer-top span {
+    margin-inline-start: 0.3rem;
+    color: var(--color-primary);
+}
+
+.footer a:hover {
+    color: var(--color-text-highlight);
 }
 
 .mobile-navigation, .mobile-reachability-header {
@@ -322,7 +450,7 @@ kbd:active {
 
 .nav-item.nav-item-current {
     border-bottom-color: var(--color-primary);
-    color: var(--color-text-highlight);
+    color: var(--color-accent-text, var(--color-text-highlight));
 }
 
 .logout-button {

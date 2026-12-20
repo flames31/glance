@@ -64,16 +64,22 @@
     background: var(--color-widget-background);
     border-radius: var(--border-radius);
     border: 1px solid var(--color-widget-content-border);
-    box-shadow: 0px 3px 0px 0px hsl(var(--bghs), calc(var(--scheme) (var(--scheme) var(--bgl)) - 0.5%));
+    box-shadow: 0 3px 12px hsl(0 0% 0% / 0.08);
 }
 
 .widget-header {
     padding: 0 calc(var(--widget-content-horizontal-padding) + 1px);
     font-size: var(--font-size-h4);
-    margin-bottom: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-paragraph);
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
     gap: 1rem;
+}
+
+.widget-header h2 {
+    color: var(--color-heading-text, inherit);
 }
 
 .widget-beta-icon {

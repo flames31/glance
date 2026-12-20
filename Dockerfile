@@ -9,5 +9,5 @@ FROM alpine:3.24.4
 WORKDIR /app
 COPY --from=builder /app/glance .
 
-EXPOSE 8080/tcp
+EXPOSE 18780/tcp
 ENTRYPOINT ["/app/glance", "--config", "/app/config/glance.yml"]

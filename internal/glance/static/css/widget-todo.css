@@ -36,7 +36,7 @@
 
 .todo-input {
     position: relative;
-    color: var(--color-text-highlight);
+    color: var(--color-accent-text, var(--color-text-highlight));
 }
 
 .todo-input:focus-within .todo-plus-icon {
@@ -86,12 +86,12 @@
 }
 
 .todo-item-text {
-    color: var(--color-text-base);
+    color: var(--color-accent-text, var(--color-text-base));
     transition: color .35s;
 }
 
 .todo-item-text:focus {
-    color: var(--color-text-highlight);
+    color: var(--color-accent-text, var(--color-text-highlight));
 }
 
 .todo-item-drag-handle {

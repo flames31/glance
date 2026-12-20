@@ -1,11 +1,26 @@
 {{ if not .App.Config.Branding.HideFooter }}
-<footer class="footer flex items-center flex-column">
-{{ if eq "" .App.Config.Branding.CustomFooter }}
-    <div>
-        <a class="size-h3" href="https://github.com/glanceapp/glance" target="_blank" rel="noreferrer">Glance</a> {{ if ne "dev" .App.Version }}<a class="visited-indicator" title="Release notes" href="https://github.com/glanceapp/glance/releases/tag/{{ .App.Version }}" target="_blank" rel="noreferrer">{{ .App.Version }}</a>{{ else }}({{ .App.Version }}){{ end }}
+<footer class="footer content-bounds{{ if .Page.Width }} content-bounds-{{ .Page.Width }}{{ end }}">
+    {{ if .App.Config.Branding.CustomFooter }}
+    <div class="footer-custom">
+        {{ .App.Config.Branding.CustomFooter }}
     </div>
-{{ else }}
-    {{ .App.Config.Branding.CustomFooter }}
-{{ end }}
+    {{ else }}
+    <div class="footer-bar widget-content-frame">
+        <div class="footer-brand">
+            <a class="footer-project" href="https://github.com/glanceapp/glance" target="_blank" rel="noreferrer">Glance</a>
+            {{ if ne "dev" .App.Version }}
+            <a class="footer-version" aria-label="Release notes for {{ .App.Version }}" href="https://github.com/glanceapp/glance/releases/tag/{{ .App.Version }}" target="_blank" rel="noreferrer">{{ .App.Version }}</a>
+            {{ else }}
+            <span class="footer-version">Development build</span>
+            {{ end }}
+        </div>
+        {{ if not .Page.HideDesktopNavigation }}
+        <nav class="footer-navigation" aria-label="Footer">
+            {{ template "navigation-links" . }}
+        </nav>
+        {{ end }}
+        <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    {{ end }}
 </footer>
 {{ end }}

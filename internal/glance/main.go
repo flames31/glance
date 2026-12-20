@@ -210,7 +210,7 @@ func serveUpdateNoticeIfConfigLocationNotMigrated(configPath string) bool {
 	})
 
 	server := http.Server{
-		Addr:    ":8080",
+		Addr:    fmt.Sprintf(":%d", defaultServerPort),
 		Handler: mux,
 	}
 	server.ListenAndServe()
