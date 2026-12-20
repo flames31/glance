@@ -1,0 +1,34 @@
+- type: reddit
+  subreddit: technology
+  sort-by: top
+  top-period: day
+  limit: 5
+  collapse-after: -1
+  app-auth: &daily_reddit_auth
+    name: ${REDDIT_APP_NAME}
+    id: ${REDDIT_APP_CLIENT_ID}
+    secret: ${REDDIT_APP_SECRET}
+
+- type: reddit
+  subreddit: news
+  sort-by: top
+  top-period: day
+  limit: 5
+  collapse-after: -1
+  app-auth: *daily_reddit_auth
+
+- type: reddit
+  subreddit: science
+  sort-by: top
+  top-period: day
+  limit: 5
+  collapse-after: -1
+  app-auth: *daily_reddit_auth
+
+- type: reddit
+  subreddit: wallstreetbets
+  sort-by: top
+  top-period: day
+  limit: 5
+  collapse-after: -1
+  app-auth: *daily_reddit_auth

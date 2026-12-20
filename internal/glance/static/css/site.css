@@ -128,11 +128,11 @@ ul {
 
 :root[data-theme=default]:has(.body-content) {
     --color-background: #202124;
-    --color-primary: #b3cde5;
+    --color-primary: #70f24c;
     --color-accent-text: hsl(24 97% 58%);
     --color-heading-text: #d0d6de;
-    --color-positive: #9bd4b2;
-    --color-negative: #efa88f;
+    --color-positive: var(--color-primary);
+    --color-negative: #ff685e;
     --color-text-base: #f8f7f3;
     --color-text-highlight: var(--color-text-base);
     --color-text-paragraph: var(--color-text-base);
@@ -142,11 +142,10 @@ ul {
 
 :root[data-theme=default][data-scheme=light]:has(.body-content) {
     --color-background: #f2f3f5;
-    --color-primary: #31536f;
+    --color-primary: #286610;
     --color-accent-text: #a4440c;
     --color-heading-text: #3b4653;
-    --color-positive: #1f6b49;
-    --color-negative: #8e392b;
+    --color-negative: #a22020;
     --color-text-base: #202226;
     --color-text-base-muted: #4b535e;
     --color-text-subdue: #596371;
