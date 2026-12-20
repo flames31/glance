@@ -1,7 +1,13 @@
-.market-chart {
-    margin-left: auto;
-    width: 6.5rem;
-    flex-shrink: 0;
+.market-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(22%, 6.5rem) auto;
+    align-items: center;
+    gap: clamp(0.6rem, 3cqi, 1.2rem);
+}
+
+.market-name {
+    overflow-wrap: anywhere;
+    line-height: 1.35;
 }
 
 .market-chart svg {
@@ -9,5 +15,7 @@
 }
 
 .market-values {
-    min-width: 8rem;
+    min-width: 7rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }

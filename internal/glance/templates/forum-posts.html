@@ -33,7 +33,7 @@
                     </ul>
                 </div>
                 {{- end }}
-                <ul class="list-horizontal-text flex-nowrap text-compact">
+                <ul class="list-horizontal-text flex-nowrap text-compact margin-top-3">
                     <li {{ dynamicRelativeTimeAttrs .TimePosted }}></li>
                     <li class="shrink-0">{{ .Score | formatApproxNumber }} points</li>
                     <li class="shrink-0{{ if .TargetUrl }} forum-post-autohide{{ end }}">{{ .CommentCount | formatApproxNumber }} comments</li>

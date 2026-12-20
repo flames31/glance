@@ -327,14 +327,20 @@ function setupLazyImages() {
                 const image = images[i];
 
                 if (image.complete) {
+                    if (image.naturalWidth === 0) {
+                        image.classList.add("thumbnail-unavailable");
+                        continue;
+                    }
                     image.classList.add("cached");
                     setTimeout(() => imageFinishedTransition(image), 1);
                 } else {
-                    // TODO: also handle error event
                     image.addEventListener("load", () => {
                         image.classList.add("loaded");
                         setTimeout(() => imageFinishedTransition(image), 400);
-                    });
+                    }, { once: true });
+                    image.addEventListener("error", () => {
+                        image.classList.add("thumbnail-unavailable");
+                    }, { once: true });
                 }
             }
         }, 1);
