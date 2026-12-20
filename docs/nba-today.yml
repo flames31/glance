@@ -1,0 +1,137 @@
+- type: custom-api
+  title: NBA Today
+  url: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard
+  cache: 15s
+  template: |
+    {{ $events := .JSON.Array "events" }}
+    {{ if $events }}
+      <ul class="nba-games list list-gap-14 list-with-separator collapsible-container" data-collapse-after="6">
+        {{ range $events }}
+          {{ if eq (.String "competitions.0.status.type.state") "in" }}
+            {{ template "nba-game" . }}
+          {{ end }}
+        {{ end }}
+        {{ range $events }}
+          {{ if eq (.String "competitions.0.status.type.state") "pre" }}
+            {{ template "nba-game" . }}
+          {{ end }}
+        {{ end }}
+        {{ range $events }}
+          {{ $phase := .String "competitions.0.status.type.state" }}
+          {{ if and (ne $phase "in") (ne $phase "pre") }}
+            {{ template "nba-game" . }}
+          {{ end }}
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="color-paragraph">No games scheduled today.</p>
+    {{ end }}
+
+    {{ define "nba-game" }}
+      {{ $competition := .Get "competitions.0" }}
+      {{ $phase := $competition.String "status.type.state" }}
+      {{ $detail := $competition.String "status.type.shortDetail" }}
+      {{ $teams := $competition.Array "competitors" }}
+      {{ if ge (len $teams) 2 }}
+        {{ $home := index $teams 0 }}
+        {{ $away := index $teams 1 }}
+        {{ if eq ($home.String "homeAway") "away" }}
+          {{ $away = index $teams 0 }}
+          {{ $home = index $teams 1 }}
+        {{ end }}
+        <li class="nba-game" data-phase="{{ $phase }}">
+          <div class="nba-game-status">
+            {{ if eq $phase "in" }}
+              <span class="nba-status">Live</span>
+              <span>{{ $detail }}</span>
+            {{ else if eq ($competition.String "status.type.name") "STATUS_SCHEDULED" }}
+              {{ $date := $competition.String "date" }}
+              {{ $tip := parseTime "rfc3339" $date }}
+              {{ if eq $tip.Unix 0 }}
+                {{ $tip = parseTime "2006-01-02T15:04Z07:00" $date }}
+              {{ end }}
+              <span class="nba-status nba-status-scheduled">Scheduled</span>
+              {{ if ne $tip.Unix 0 }}
+                <time datetime="{{ $date }}">{{ $tip.Local | formatTime "3:04 PM MST" }}</time>
+              {{ else if $detail }}
+                <span>{{ $detail }}</span>
+              {{ end }}
+            {{ else }}
+              <span class="nba-status">{{ or $detail ($competition.String "status.type.description") "Game status unavailable" }}</span>
+            {{ end }}
+          </div>
+          {{ template "nba-team" $away }}
+          {{ template "nba-team" $home }}
+          {{ with $competition.String "series.summary" }}
+            <p class="nba-series">{{ . }}</p>
+          {{ end }}
+        </li>
+      {{ end }}
+    {{ end }}
+
+    {{ define "nba-team" }}
+      {{ $name := .String "team.displayName" }}
+      {{ $abbreviation := or (.String "team.abbreviation") (printf "%.3s" $name) }}
+      {{ $logo := or (.String "team.logo") "https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png" }}
+      <div class="nba-team{{ if .Bool "winner" }} nba-winner{{ end }}">
+        <img class="nba-logo" src="{{ $logo }}" alt="" loading="lazy">
+        <span class="nba-team-name" title="{{ $name }}">{{ $abbreviation }}</span>
+        <span class="nba-record">{{ .String "records.0.summary" }}</span>
+        {{ with .String "score" }}
+          <strong class="nba-score" title="{{ range $i, $period := $.Array "linescores" }}{{ if lt $i 4 }}Q{{ add $i 1 }}{{ else }}OT{{ add $i -3 }}{{ end }}: {{ $period.String "value" }}{{ " " }}{{ end }}">{{ . }}</strong>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    <style>
+      .nba-game-status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 0.7rem;
+        margin-bottom: 0.5rem;
+        color: var(--color-text-base-muted);
+        font-size: var(--font-size-h5);
+      }
+      .nba-status {
+        --nba-status-color: var(--color-text-base-muted);
+        padding: 0.15rem 0.55rem;
+        border-radius: 0.5rem;
+        background: color-mix(in srgb, var(--nba-status-color) 12%, transparent);
+        color: var(--nba-status-color);
+        font-weight: 600;
+      }
+      .nba-game[data-phase="in"] .nba-status { --nba-status-color: var(--color-positive); }
+      .nba-status-scheduled { --nba-status-color: var(--color-primary); }
+      .nba-team {
+        display: grid;
+        grid-template-columns: 2.3rem minmax(3ch, auto) minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.7rem;
+        min-height: 2.6rem;
+      }
+      .nba-team + .nba-team { margin-top: 0.15rem; }
+      .nba-logo { width: 2.2rem; height: 2.2rem; object-fit: contain; }
+      .nba-team-name, .nba-score {
+        color: var(--color-heading-text, var(--color-text-highlight));
+        font-weight: 600;
+      }
+      .nba-record, .nba-series {
+        color: var(--color-text-base-muted);
+        font-size: var(--font-size-h5);
+      }
+      .nba-score {
+        min-width: 3ch;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-size: var(--font-size-h2);
+      }
+      .nba-game[data-phase="pre"] .nba-score { display: none; }
+      .nba-game[data-phase="post"] .nba-winner .nba-score {
+        color: var(--color-accent-text, var(--color-primary));
+      }
+      .nba-game[data-phase="post"]:has(.nba-winner) .nba-team:not(.nba-winner) .nba-score {
+        color: var(--color-text-base-muted);
+      }
+      .nba-series { margin-top: 0.35rem; }
+    </style>

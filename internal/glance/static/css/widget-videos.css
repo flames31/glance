@@ -1,3 +1,11 @@
+.widget-type-videos .cards-grid {
+    gap: var(--widget-content-vertical-padding);
+}
+
+@container widget (max-width: 340px) {
+    .widget-type-videos .cards-grid { --cards-per-row: 1; }
+}
+
 .video-thumbnail {
     width: 100%;
     aspect-ratio: 16 / 8.9;

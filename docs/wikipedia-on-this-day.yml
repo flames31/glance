@@ -19,7 +19,7 @@
         {{ range $index, $event := $response.JSON.Array "events" }}
           {{ if ge $index 12 }}{{ break }}{{ end }}
           <li>
-            <div class="color-primary size-h5">{{ $event.Int "year" }}</div>
+            <div class="color-subdue size-h5">{{ $event.Int "year" }}</div>
             {{ $link := $event.String "pages.0.content_urls.desktop.page" }}
             {{ if $link }}
               <a class="color-highlight" href="{{ $link }}" target="_blank" rel="noreferrer">{{ $event.String "text" }}</a>

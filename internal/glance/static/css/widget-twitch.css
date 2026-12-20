@@ -10,8 +10,8 @@
 }
 
 .twitch-channel-avatar-container {
-    width: 4.4rem;
-    height: 4.4rem;
+    width: 4rem;
+    height: 4rem;
     border: 2px solid var(--color-text-subdue);
     padding: 2px;
     border-radius: 50%;
@@ -20,22 +20,23 @@
 }
 
 .twitch-channel-live .twitch-channel-avatar-container {
-    border: 2px solid var(--color-positive);
-    margin-bottom: 1rem;
+    border-color: var(--color-positive);
 }
 
-.twitch-channel-live .twitch-channel-avatar-container::after {
-    content: 'LIVE';
-    position: absolute;
-    background: var(--color-positive);
-    color: var(--color-widget-background);
+.twitch-channel-name {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.twitch-channel-live-badge {
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--color-positive) 14%, transparent);
+    color: var(--color-positive);
     font-size: var(--font-size-h6);
-    left: 50%;
-    bottom: -35%;
-    border-radius: var(--border-radius);
-    padding-inline: 0.3rem;
-    transform: translate(-50%);
-    border: 2px solid var(--color-widget-background);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.05rem 0.45rem;
 }
 
 .twitch-stream-preview {

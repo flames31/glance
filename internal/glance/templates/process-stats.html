@@ -5,8 +5,8 @@
 <div class="process">
     <div class="process-info">
         <div class="process-details">
-            <div class="color-highlight size-h3">Glance</div>
-            <div>
+            <div class="color-heading size-h3">Glance</div>
+            <div class="color-muted">
                 {{- if .StartedIsOK }}
                 <span {{ dynamicRelativeTimeAttrs .StartedAt }}></span> uptime
                 {{- else }}
@@ -35,7 +35,7 @@
     <div class="process-stats">
         <div class="flex-1{{ if not .IsAvailable }} process-stat-unavailable{{ end }}">
             <div class="flex justify-between items-end size-h5">
-                <div>CPU</div>
+                <div class="color-muted">CPU</div>
                 <div class="color-highlight text-very-compact">{{ if .IsAvailable }}{{ printf "%.1f" .CPUPercent }} <span class="color-base">%</span>{{ else }}n/a{{ end }}</div>
             </div>
             <div{{ if .IsAvailable }} data-popover-type="html"{{ end }}>
@@ -63,7 +63,7 @@
         </div>
         <div class="flex-1{{ if not .IsAvailable }} process-stat-unavailable{{ end }}">
             <div class="flex justify-between items-end size-h5">
-                <div>MEMORY</div>
+                <div class="color-muted">MEMORY</div>
                 <div class="color-highlight text-very-compact">{{ if .IsAvailable }}{{ .MemoryMB | formatServerMegabytes }}{{ else }}n/a{{ end }}</div>
             </div>
             <div{{ if .IsAvailable }} data-popover-type="html"{{ end }}>

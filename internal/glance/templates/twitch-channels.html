@@ -1,7 +1,7 @@
 {{ template "widget-base.html" . }}
 
 {{ define "widget-content" }}
-<ul class="list list-gap-14 collapsible-container" data-collapse-after="{{ .CollapseAfter }}">
+<ul class="list list-gap-14 list-with-separator collapsible-container" data-collapse-after="{{ .CollapseAfter }}">
     {{ range .Channels }}
     <li>
         <div class="{{ if .IsLive }}twitch-channel-live {{ end }}flex gap-10 items-start thumbnail-parent">
@@ -23,18 +23,21 @@
                 {{ end }}
             </div>
             <div class="min-width-0">
-                <a href="https://twitch.tv/{{ .Login }}" class="size-h3{{ if .IsLive }} color-highlight{{ end }} block text-truncate" target="_blank" rel="noreferrer">{{ .Name }}</a>
+                <div class="twitch-channel-name">
+                    <a href="https://twitch.tv/{{ .Login }}" class="size-h3 color-highlight block text-truncate" target="_blank" rel="noreferrer">{{ .Name }}</a>
+                    {{ if .IsLive }}<span class="twitch-channel-live-badge">Live</span>{{ end }}
+                </div>
                 {{ if .Exists }}
                     {{ if .IsLive }}
                         {{ if .Category }}
-                            <a class="text-truncate block" href="https://www.twitch.tv/directory/category/{{ .CategorySlug }}" target="_blank" rel="noreferrer">{{ .Category }}</a>
+                            <a class="color-muted text-truncate block" href="https://www.twitch.tv/directory/category/{{ .CategorySlug }}" target="_blank" rel="noreferrer">{{ .Category }}</a>
                         {{ end }}
                     <ul class="list-horizontal-text">
                         <li {{ dynamicRelativeTimeAttrs .LiveSince }}></li>
                         <li>{{ .ViewersCount | formatApproxNumber }} viewers</li>
                     </ul>
                     {{ else }}
-                    <div>Offline</div>
+                    <div class="color-muted">Offline</div>
                     {{ end }}
                 {{ else }}
                 <div class="color-negative">Not found</div>

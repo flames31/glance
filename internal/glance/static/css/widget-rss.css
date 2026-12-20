@@ -1,7 +1,22 @@
+.rss-horizontal-cards {
+    align-items: flex-start;
+    padding-bottom: 0.6rem;
+}
+
+.rss-horizontal-cards .card {
+    min-height: 11.5rem;
+}
+
 .rss-card-image {
-    height: var(--rss-thumbnail-height, 10rem);
+    width: 100%;
+    height: var(--rss-thumbnail-height, 8rem);
     object-fit: cover;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.rss-card-image.thumbnail-unavailable,
+.rss-text-cards .rss-card-image {
+    display: none;
 }
 
 .rss-card-2 {
