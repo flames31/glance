@@ -3,6 +3,7 @@ package glance
 import (
 	"context"
 	"errors"
+	"fmt"
 	"html/template"
 	"net/http"
 	"slices"
@@ -37,6 +38,14 @@ type monitorWidget struct {
 func (widget *monitorWidget) initialize() error {
 	widget.withTitle("Monitor").withCacheDuration(5 * time.Minute)
 
+	for i := range widget.Sites {
+		request := widget.Sites[i].SiteStatusRequest
+		// The embedded pointer stays nil when none of its properties are set
+		if request == nil || (request.DefaultURL == "" && request.CheckURL == "") {
+			return fmt.Errorf("site %d: URL is required", i+1)
+		}
+	}
+
 	return nil
 }
 
@@ -60,11 +69,12 @@ func (widget *monitorWidget) update(ctx context.Context) {
 		status := &statuses[i]
 		site.Status = status
 
-		if !slices.Contains(site.AltStatusCodes, status.Code) && (status.Code >= 400 || status.Error != nil) {
+		isFailing := !slices.Contains(site.AltStatusCodes, status.Code) && (status.Code >= 400 || status.Error != nil)
+		if isFailing {
 			widget.HasFailing = true
 		}
 
-		if status.Error != nil && site.ErrorURL != "" {
+		if isFailing && site.ErrorURL != "" {
 			site.URL = site.ErrorURL
 		} else {
 			site.URL = site.DefaultURL
@@ -159,9 +169,9 @@ func fetchSiteStatusTask(statusRequest *SiteStatusRequest) (siteStatus, error) {
 	var response *http.Response
 
 	if !statusRequest.AllowInsecure {
-		response, err = defaultHTTPClient.Do(request)
+		response, err = noTimeoutHTTPClient.Do(request)
 	} else {
-		response, err = defaultInsecureHTTPClient.Do(request)
+		response, err = noTimeoutInsecureHTTPClient.Do(request)
 	}
 
 	status := siteStatus{ResponseTime: time.Since(requestSentAt)}

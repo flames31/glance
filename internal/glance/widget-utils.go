@@ -11,9 +11,12 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"golang.org/x/net/html"
 )
 
 var (
@@ -39,6 +42,12 @@ var defaultInsecureHTTPClient = &http.Client{
 	},
 }
 
+// These clients have no timeout of their own, use them only for requests that have
+// a context with a deadline. The timeout of the clients above would otherwise take
+// effect first when the user has configured a longer one.
+var noTimeoutHTTPClient = &http.Client{Transport: defaultHTTPClient.Transport}
+var noTimeoutInsecureHTTPClient = &http.Client{Transport: defaultInsecureHTTPClient.Transport}
+
 type requestDoer interface {
 	Do(*http.Request) (*http.Response, error)
 }
@@ -51,7 +60,7 @@ func getBrowserUserAgentHeader() string {
 		userAgentPersistentVersion.Store(rand.Int32N(5))
 	}
 
-	version := strconv.Itoa(148 + int(userAgentPersistentVersion.Load()))
+	version := strconv.Itoa(157 + int(userAgentPersistentVersion.Load()))
 	return "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:" + version + ".0) Gecko/20100101 Firefox/" + version + ".0"
 }
 
@@ -251,4 +260,38 @@ func workerPoolDo[I any, O any](job *workerPoolJob[I, O]) ([]O, []error, error) 
 	}
 
 	return results, errs, err
+}
+
+func nodeAttribute(node *html.Node, attrName string) string {
+	for _, attr := range node.Attr {
+		if attr.Key == attrName {
+			return attr.Val
+		}
+	}
+	return ""
+}
+
+func nodeAttributePresent(node *html.Node, attrName string) bool {
+	for _, attr := range node.Attr {
+		if attr.Key == attrName {
+			return true
+		}
+	}
+	return false
+}
+
+func tryParseInt(value string) int {
+	i, _ := strconv.Atoi(value)
+	return i
+}
+
+func nodeCollectText(node *html.Node, text *strings.Builder) {
+	if node.Type == html.TextNode {
+		text.WriteString(node.Data)
+		return
+	}
+
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		nodeCollectText(child, text)
+	}
 }
